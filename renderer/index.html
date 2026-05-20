@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <title>AgentDeck</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Header ── -->
+    <header id="header">
+      <span id="logo">AgentDeck</span>
+      <div id="header-controls">
+        <button id="btn-clear" title="Clear conversation">Clear</button>
+        <button id="btn-trace-toggle" title="Toggle trace panel">Trace</button>
+      </div>
+    </header>
+
+    <!-- ── Main layout ── -->
+    <div id="layout">
+
+      <!-- ── Chat panel ── -->
+      <main id="chat-panel">
+        <div id="message-list"></div>
+
+        <div id="input-area">
+          <textarea
+            id="msg-input"
+            placeholder="Message Claude… (Enter to send, Shift+Enter for newline)"
+            rows="3"
+          ></textarea>
+          <button id="btn-send">Send</button>
+        </div>
+      </main>
+
+      <!-- ── Trace panel ── -->
+      <aside id="trace-panel" class="hidden">
+        <div id="trace-header">
+          <span>Trace</span>
+          <button id="btn-trace-close">✕</button>
+        </div>
+        <div id="trace-list"></div>
+      </aside>
+
+    </div><!-- /#layout -->
+
+  </div><!-- /#app -->
+
+  <!-- ── Approval modal ── -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <div id="modal-title">Tool Approval Required</div>
+      <div id="modal-tool-name"></div>
+      <pre id="modal-args"></pre>
+      <div id="modal-buttons">
+        <button id="btn-approve" class="btn-approve">Approve</button>
+        <button id="btn-reject" class="btn-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
